@@ -95,8 +95,8 @@ function drawCell(c, ui, t, x, y) {
     c.beginPath()
     c.rect(-29, -29, 58, 58)
     c.clip()
-    for (let i = -60; i <= 60; i += 12) {
-      shape(c, 'M' + (i - 30) + ' 30l60 -60', null, P.threat + '60', 3)
+    for (let i = -60; i <= 60; i += 15) {
+      shape(c, 'M' + (i - 30) + ' 30l60 -60', null, P.threat + 'bb', 4)
     }
     c.restore()
   }
