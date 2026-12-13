@@ -5,7 +5,7 @@ import { runBattle } from './policies.js'
 import { createUi, handleKey, handlePointer } from './ui-controller.js'
 import { center } from './screen-layout.js'
 
-// Player inputs only. Pairs are destinations, strings are targets or a brace.
+/* These routes contain only player choices. Reavers decide at playback time. */
 const routes = {
   decision: [[5,6], 'E5', [5,1], [5,2], [4,6], 'E5', [4,2], '-', '-'],
   clash: [

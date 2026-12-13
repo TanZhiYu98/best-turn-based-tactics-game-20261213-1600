@@ -9,8 +9,8 @@ export function attackValue(f) {
   return (f.dmg + (f.kills ? 6 : 0)) * f.hit / 100 - 0.8 * risk
 }
 
-// Flood outward from all opponents at once so a unit approaches a ford even
-// when that means walking away from its nearest opponent for a few tiles.
+/* Search from all opponents at once. Reaching a ford can initially
+   require walking away from the nearest opponent. */
 export function pursuitCosts(s, targets) {
   const costs = new Map()
   const queue = targets.map(p => ({ ...point(p), cost: 0 }))
