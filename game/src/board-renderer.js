@@ -68,7 +68,17 @@ export function terrainGlyph(c, t, variant = 0) {
       oval(c, 15, 15, 7, 4, P.sand)
     }
   } else if (t === 'burning') {
-    glow(c, 0, 0, 48, P.lantern)
+    glow(c, 0, 0, 76, P.burning)
+    for (const side of [-1, 1]) {
+      c.save()
+      c.scale(side, 1)
+      shape(c, 'M13 21Q38 22 30 -6L26 3Q30 -12 23 -28L16 -12 10 -31 3 -14Z', P.burning, P.lantern, 2)
+      shape(c, 'M21 17Q32 15 27 2L24 7 22 -14 16 3Z', P.gold)
+      shape(c, 'M22 16L25 6 27 12 25 17Z', P.light)
+      diamond(c, 27, -21, 3, P.gold)
+      diamond(c, 18, -34, 2, P.lantern)
+      c.restore()
+    }
     shape(c, 'M-22 19Q-30 5 -23 -17L-16 -1Q-17 -17 -6 -29L2 -10 11 -25 13 -2 23 -16Q32 27 4 24Z', P.gold, P.burning, 3)
     shape(c, 'M-10 19Q-21 10 -8 -8L-6 5 6 -15 7 5 16 -1 12 20Z', P.light)
   }

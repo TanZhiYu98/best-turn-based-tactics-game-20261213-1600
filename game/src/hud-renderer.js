@@ -146,7 +146,14 @@ function fieldCard(c, s, u, ui) {
     label(c, advice, 790, 354, 22, P.gold, 'bold')
     label(c, activeSkill ? 'Esc returns to movement' : 'Move on cyan tiles or brace for +' + u.ap + ' guard', 790, 387, 20, P.fog)
   } else label(c, 'Reaver turn    ·    Space to skip', 790, 364, 22, P.rose, 'bold')
-  if (skill && !activeSkill) {
+  const fire = Object.keys(s.burn).length
+  const impact = s.log.findLast(e => e.kind === 'bump' || e.kind === 'shove' && e.burn)
+  if (fire && !activeSkill) {
+    label(c, 'Burning reeds   ·   ' + fire + (fire === 1 ? ' tile' : ' tiles'), 790, 440, 26, P.threat, 'title')
+    const note = impact ? 'Last shove hit ' + names(unitById(s, impact.targetId)) + ' for ' + impact.dmg :
+      'Entry and activation cost 2 HP'
+    label(c, note, 790, 477, 20, P.ivory)
+  } else if (skill && !activeSkill) {
     label(c, skill.name, 790, 443, 24, P.gold, 'title')
     label(c, skill.hint, 790, 478, 20, P.ivory)
   } else {
@@ -211,7 +218,7 @@ function results(c, s) {
 function footer(c, ui, u) {
   if (ui.briefing || !u) {
     label(c, ui.briefing ? 'H    Field guide' : 'N    New battle', 27, 683, 22, P.gold, 'bold')
-    label(c, ui.briefing ? 'Four wardens. Two crossings. Twelve rounds.' : 'Fenward', 390, 684, 23, P.fog, 'title', 'center', 390)
+    label(c, ui.briefing ? 'Four wardens. Two crossings. Twelve rounds.' : 'Fenward', 474, 684, 23, P.fog, 'title', 'center', 478)
     rect(c, 768, 657, 488, 50, P.lantern, P.gold, 2)
     label(c, ui.briefing ? 'Enter battle' : 'Play again', 1012, 683, 25, P.ink, 'bold', 'center')
     return

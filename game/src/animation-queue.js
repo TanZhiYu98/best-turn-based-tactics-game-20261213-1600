@@ -28,7 +28,7 @@ export function createAnimator(reduced = false) {
     for (const e of texts) {
       const miss = e.kind === 'miss'
       const x = Math.max(106, Math.min(663, e.x))
-      const y = Math.max(121, e.y - 42 - (reduced ? 0 : age / 40))
+      const y = Math.max(121, e.y - (miss ? 72 : 48) - (reduced ? 0 : age / 40))
       const w = miss ? 158 : 48
       rect(c, x - w / 2, y - 18, w, miss ? 57 : 34, P.ink, miss ? P.gold : P.rose, 2)
       label(c, miss ? 'MISS' : '−' + e.loss, x, y, 26, miss ? P.gold : P.rose, 'bold', 'center')
