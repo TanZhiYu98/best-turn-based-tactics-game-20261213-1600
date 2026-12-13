@@ -3,5 +3,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fenward · Saltreach Ford</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #09171a; color: #f3ead3; font-family: "Trebuchet MS",sans-serif }
+  main { position: relative; width: fit-content; margin: auto }
+  body { display: grid; min-height: 100dvh; place-items: center }
+  canvas { display: block; touch-action: manipulation; cursor: pointer }
+  canvas:focus-visible, button:focus-visible { outline: 3px solid #7fd3e6; outline-offset: -3px }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  section { position: absolute; inset: 13% 1.6% 10% 60%; background: #18211d; border: 2px solid #cc9b50;
+    overflow: auto; padding: 1.6%; font-size: clamp(16px, min(1.5vw, 2.6vh), 28px); line-height: 1.4 }
+  h1 { font: bold 1.6em Georgia,serif; color: #ffdb80; margin: 0 }
+  p { margin: .6em 0 }
+  strong { color: #ffdb80 }
+  button { float: right; padding: .6em; min-height: 44px; font: inherit; cursor: pointer;
+    background: #22302a; border: 1px solid #cc9b50; color: inherit }
+</style>
+<main>
 <canvas id="board" width="1280" height="720" aria-label="Fenward tactical map" tabindex="0"></canvas>
+<p id="status" aria-live="polite"></p>
+<section id="how-to-play" hidden tabindex="0">
+  <button>Close</button>
+  <h1>Field guide</h1>
+  <p>Rout every Reaver by the end of round 12. Gold circles are yours. Each fighter acts once per round, fastest first.</p>
+  <p><strong>1 Move</strong> along cyan tiles for 1 AP. Point to see a path. Spend both AP to move twice. Allies let you pass.</p>
+  <p><strong>2 Attack</strong> once for 1 AP. Select an outlined foe, then select again or press Enter. Esc cancels. Each survivor can counter once a round if the forecast allows.</p>
+  <p><strong>3 Ability</strong> targets a foe or a Vault landing. Pin stops movement for a turn. Flare breaks cover until a hit. Shove foes into walls or fire. Ferryhand gains +2 damage beside an ally engaging the same foe. Hounds hunt in packs too.</p>
+  <p><strong>W Brace</strong> ends a turn. Each spare AP adds 1 guard until your next turn. <strong>T Threats</strong> stripes the tiles enemies can attack without moving.</p>
+  <p>Reeds cut ranged accuracy by 25. Lamplighter hits set reeds on fire. Entry or starting a turn there costs 2 HP. Ridges add 1 range, 1 damage and 15 accuracy to ranged attacks. Ruins block sight.</p>
+  <p>Arrows aim. Enter selects. Space skips enemy play. H toggles this guide. F toggles fullscreen.</p>
+</section>
+</main>
+<script type="module" src="./src/main.js"></script>
 </html>
