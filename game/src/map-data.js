@@ -1,6 +1,6 @@
 export const MAP_NAME = 'Saltreach Ford'
 export const MAP_ROWS = [
-  '..rr..W..rr.', '.^^...W..#^.', '...r.~~~.r..',
+  '..rr..W..rr.', '.^^...W..#^.', '...r.^~~.r..',
   '.#..r.W..r.#', '..rr..W.....', '.#...rW.r#..',
   '...r.~~~.^^.', '.^^..#W..rr.', '..rr..W..r..'
 ]

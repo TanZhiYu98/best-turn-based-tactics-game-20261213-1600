@@ -45,7 +45,7 @@ export const ABILITIES = {
     }
   },
   flare: {
-    name: 'Flare', ap: 1, cooldown: 2, hint: 'Ignore cover, +10 hit and +2 damage',
+    name: 'Flare', ap: 1, cooldown: 1, hint: 'Ignore cover, +10 hit and +2 damage',
     targets: targetsWhere((s, a, t) => !t.status.exposed && manhattan(a, t) <= 4 && hasLineOfSight(s, a, t)),
     preview: (s, id, targetId) => ({ kind: 'flare', targetId }),
     resolve(s, id, target) {
